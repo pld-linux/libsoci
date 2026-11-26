@@ -13,16 +13,17 @@
 Summary:	The C++ Database Access Library
 Summary(pl.UTF-8):	Biblioteka obsługi baz danych dla C++
 Name:		libsoci
-Version:	4.1.2
+Version:	4.1.4
 Release:	1
 License:	Boost Software License
 Group:		Libraries
 Source0:	https://downloads.sourceforge.net/soci/soci-%{version}.tar.gz
-# Source0-md5:	cb237328ff116834f0adcf87847121c1
+# Source0-md5:	cc39fb8997d2f31e7e1af70b2f53df3e
 URL:		https://soci.sourceforge.net/
 %{?with_firebird:BuildRequires:	Firebird-devel}
 BuildRequires:	boost-devel
 BuildRequires:	cmake >= 3.23
+BuildRequires:	libfmt-devel
 %{?with_ibmdb2:BuildRequires:	ibm-db2-clidriver-devel}
 BuildRequires:	libstdc++-devel >= 1:5
 %{?with_mysql:BuildRequires:	mysql-devel}
@@ -356,6 +357,7 @@ for build in shared %{?with_static_libs:static} ; do
 	%{?with_ibmdb2:-DDB2_INCLUDE_DIRS=%{_libdir}/clidriver/include} \
 	%{?with_instantclient:-DORACLE_INCLUDE_DIR=/usr/include/oracle/client} \
 	$([ "$build" = "static" ] && echo -DSOCI_STATIC=ON) \
+	-DSOCI_FMT_BUILTIN=OFF \
 	%{!?with_ibmdb2:-DWITH_DB2=OFF} \
 	%{!?with_firebird:-DWITH_FIREBIRD=OFF} \
 	%{!?with_mysql:-DWITH_MYSQL=OFF} \
